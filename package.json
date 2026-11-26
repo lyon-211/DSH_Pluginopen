@@ -1,0 +1,66 @@
+{
+  "name": "dsh-hover-translate",
+  "version": "0.1.0",
+  "description": "Hover-to-translate for the DeepSeek Harness Web UI: select any text, hover the badge that appears, and read a translation produced by the model the session is already using.",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "author": "Skizzen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lyon-211/dsh-hover-translate.git"
+  },
+  "homepage": "https://github.com/lyon-211/dsh-hover-translate#readme",
+  "bugs": {
+    "url": "https://github.com/lyon-211/dsh-hover-translate/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "translation",
+    "translate",
+    "selection",
+    "hover"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./typert": "./typert.host.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "descriptor.js",
+    "typert.host.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check descriptor.js && node --check typert.host.js && node --check client.js && node scripts/check-contract.mjs ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

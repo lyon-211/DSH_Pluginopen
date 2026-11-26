@@ -1,0 +1,5 @@
+# Inserts the single Host row for this bundle. Nothing shipped is overridden:
+# the row provides a new `selectionTranslate` service and a new tool.
+- insert:
+    - id: hover-translate
+      name: dsh-hover-translate

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Selection Translator",
+    "description": "Select any text in the conversation and hover the badge that appears to translate it into Chinese, English, German, French or Russian using the model the session is already using."
+  }
+}
