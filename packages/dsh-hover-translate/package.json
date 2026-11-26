@@ -9,11 +9,12 @@
   "author": "Skizzen",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lyon-211/dsh-hover-translate.git"
+    "url": "git+https://github.com/lyon-211/DSH_Pluginopen.git",
+    "directory": "packages/dsh-hover-translate"
   },
-  "homepage": "https://github.com/lyon-211/dsh-hover-translate#readme",
+  "homepage": "https://github.com/lyon-211/DSH_Pluginopen/tree/main/packages/dsh-hover-translate#readme",
   "bugs": {
-    "url": "https://github.com/lyon-211/dsh-hover-translate/issues"
+    "url": "https://github.com/lyon-211/DSH_Pluginopen/issues"
   },
   "keywords": [
     "dsh",

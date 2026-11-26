@@ -11,6 +11,9 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/dsh-hover-translate
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
