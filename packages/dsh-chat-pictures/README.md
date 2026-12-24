@@ -199,7 +199,11 @@ Tests run in one Node process. Some managed sandboxes reject `node --test`'s per
 | `lib/generate.js` | Provider dispatcher. |
 | `lib/config.js` | Defaults and configuration validation. |
 | `cordis.patch.yml` | Bundle anchor insert and Chat preset override. |
-| `test/` | Config, intent, HTTP safety, image search, generation providers, tool routing/budget, client contract, and Chat-node state-machine tests. |
+## 声明
+
+这个插件并不完美，甚至可以说十分粗糙。它目前只是一个探索性的原型：图片搜索质量、语义判断、模型自主配图策略，以及对不同版本 DSH 的兼容性，都仍有不少需要改进的地方。如果有人对这个想法感兴趣，欢迎按照自己的思路和方法继续改进它，不必局限于当前的实现。
+
+This plugin is not polished — it is a rough, experimental prototype. Image search quality, semantic checks, when and how the model decides to illustrate, and compatibility across DSH releases all still need work. If the idea interests you, feel free to take it further in your own way; you are not bound by this implementation.
 
 ## License
 
