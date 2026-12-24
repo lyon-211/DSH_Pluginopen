@@ -1,0 +1,69 @@
+{
+  "name": "dsh-chat-pictures",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chat-mode-only inline editorial pictures for DeepSeek Harness: cost-aware Baidu/Bing image search first, with optional OpenAI-compatible AI generation (bring your own provider).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lyon-211/DSH_Pluginopen.git",
+    "directory": "packages/dsh-chat-pictures"
+  },
+  "homepage": "https://github.com/lyon-211/DSH_Pluginopen/tree/main/packages/dsh-chat-pictures#readme",
+  "bugs": {
+    "url": "https://github.com/lyon-211/DSH_Pluginopen/issues"
+  },
+  "type": "module",
+  "main": "bundle-anchor.js",
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "chat",
+    "image",
+    "image-search",
+    "image-generation"
+  ],
+  "exports": {
+    ".": "./bundle-anchor.js",
+    "./chat": "./chat-plugin.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bundle-anchor.js",
+    "chat-plugin.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/index.js",
+    "check": "node --check bundle-anchor.js && node --check chat-plugin.js && node --check client.js && node test/index.js"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-tool"
+      ]
+    }
+  }
+}

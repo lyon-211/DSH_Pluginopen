@@ -6,6 +6,7 @@ independently installable and publishable.
 
 | Package | What it does |
 | --- | --- |
+| [`dsh-chat-pictures`](packages/dsh-chat-pictures) | Give the built-in Chat agent inline editorial pictures: Baidu (Bing fallback) image search first, optional bring-your-own-provider Images API generation, rendered as borderless figures between paragraphs. |
 | [`dsh-hover-translate`](packages/dsh-hover-translate) | Select any text in a DSH conversation, hover the badge that appears at the bottom-right of the selection, and read a translation produced by the model the session is already using. |
 
 ## Layout

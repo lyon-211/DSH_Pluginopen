@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat pictures",
+    "description": "Shows pictures directly inside replies in the built-in Chat mode only: they appear as borderless editorial figures between paragraphs without expanding a tool call, with rounded corners, a quiet source credit at the lower left, and click-to-zoom preview. Real-world subjects use Baidu web image search first with Bing as automatic fallback; original visuals use an OpenAI-compatible Images API over direct HTTP (bring your own endpoint, model and key; no provider is bundled or recommended). Images are stored as durable DSH attachments. The bundle overrides only the built-in Chat preset. AI generation requires a configured image provider and key, may incur charges, and is capped at four images per turn by default. Web images belong to their original authors."
+  }
+}

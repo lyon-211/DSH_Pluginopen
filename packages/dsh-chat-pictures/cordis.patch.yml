@@ -1,0 +1,81 @@
+# dsh-chat-pictures is deliberately chat-only.
+#
+# The only profile change is an override of the built-in `chat` agent preset.
+# Its original plugin list is restated below (the Loader replaces a row's config
+# wholesale), with three additions:
+#   1. `show_pictures` in the native tool allow-list;
+#   2. the `chat-pictures` Host row mounted inside this preset's realm;
+#   3. its cost cap / network settings.
+# The top-level insert below is only an inert bundle anchor: DSH discovers the
+# package's browser bundle (`dsh.client`) through an enabled top-level entry.
+# It registers no tool, service, or visible UI. No other agent preset is changed.
+- insert:
+    - id: chat-pictures-anchor
+      name: dsh-chat-pictures
+- id: preset-chat
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: chat
+    order: 2
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: 该助手为DeepSeek，由深度求索公司创造。
+          complete: true
+          includeRuntimeContext: false
+      - id: optional-working-directory-context
+        name: '@deepseek-ai/dsh-working-directory-context'
+        config:
+          required: false
+      - id: latest-reminder
+        name: '@deepseek-ai/dsh-latest-reminder'
+      - id: tool-registry-native
+        name: '@deepseek-ai/dsh-tool-registry-native'
+        config:
+          allow: [web_search, web_fetch, show_pictures]
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+      - id: chat-pictures
+        name: dsh-chat-pictures/chat
+        config:
+          maxImages: 4
+          search:
+            # auto = Baidu Images first for multi-word semantics, then Bing Images
+            # as fallback. Use "bing" or "baidu" to pin one provider.
+            provider: auto
+            baiduEndpoint: https://image.baidu.com/search/acjson
+            market: zh-CN
+            timeoutMs: 15000
+            maxBytes: 8388608
+            minWidth: 320
+            minHeight: 200
+            maxRedirects: 4
+            maxAttempts: 10
+          generation:
+            # Direct OpenAI-compatible Images API by default; no CLI is needed.
+            # Put OPENAI_API_KEY in the DSH credential store or Host environment,
+            # or point baseUrl/model at any compatible gateway. The optional
+            # `bailian-cli` provider is still available by setting provider: bailian-cli.
+            enabled: true
+            provider: openai-compatible
+            timeoutMs: 180000
+            maxImagesPerTurn: 4
+            openai:
+              baseUrl: https://api.openai.com/v1
+              endpoint: /images/generations
+              model: gpt-image-1
+              apiKeyEnv: OPENAI_API_KEY

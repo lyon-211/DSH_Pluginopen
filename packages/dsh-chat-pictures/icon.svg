@@ -1,0 +1,19 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="chatPicturesSky" x1="8" y1="9" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <clipPath id="chatPicturesClip">
+      <rect x="4.5" y="8" width="25" height="21" rx="5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#chatPicturesClip)">
+    <rect x="4.5" y="8" width="25" height="21" fill="url(#chatPicturesSky)"/>
+    <circle cx="24.3" cy="14.1" r="2.5" fill="#FDE68A"/>
+    <path d="M4.5 26.1 12.3 17.6 18.7 23.1 22.6 19.2 29.5 26.1V29H4.5Z" fill="#A7F3D0"/>
+    <path d="M4.5 29 11.2 21.7 17.4 27.2 23 21.3 29.5 28.1V29Z" fill="#34D399"/>
+    <path d="M4.5 29 11.2 21.7 17.4 27.2 23 21.3 29.5 28.1V29Z" fill="#059669" fill-opacity=".45"/>
+  </g>
+  <path d="M29.2 3.3C29.75 6.45 30.4 7.15 33.5 7.7 30.4 8.25 29.75 8.95 29.2 12.1 28.65 8.95 28 8.25 24.9 7.7 28 7.15 28.65 6.45 29.2 3.3Z" fill="#F59E0B"/>
+</svg>
