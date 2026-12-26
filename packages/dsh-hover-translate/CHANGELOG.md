@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-26
+
+### Changed
+
+- Documentation: clarified that the plugin is distributed through GitHub and npm
+  only and is not listed in the plugin market; removed the plugin-market
+  installation wording from the README and release notes.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
