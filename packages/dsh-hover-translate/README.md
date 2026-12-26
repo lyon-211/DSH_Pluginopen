@@ -20,7 +20,10 @@ Requires DeepSeek Harness 0.2.1 or newer with the Web UI (the desktop app or
 3. Hover it (or click it) — a panel opens and the translation starts.
 4. Pick a destination language from the five chips; changing it re-translates
    immediately.
-5. Leave both the badge and the panel to dismiss it, or press `Esc`. The panel
+5. Open **Aa Appearance** in the panel footer to adjust the translation text
+   size (12–24 px, 1 px steps) and pick one of four theme-token backgrounds;
+   both choices are remembered in this browser.
+6. Leave both the badge and the panel to dismiss it, or press `Esc`. The panel
    also offers **Copy**.
 
 Selections inside inputs, text editors, and the badge's own panel are ignored,
@@ -29,7 +32,8 @@ considered — sidebar titles never grow a badge.
 
 > **中文**：在对话里选中任意文本，选区右下角出现小徽标，鼠标悬停即用**当前会话
 > 正在使用的模型**翻译成中文 / 英文 / 德文 / 法文 / 俄文。语言在面板里点选并
-> 记住，切换会立刻重译；移开鼠标或按 `Esc` 收起。
+> 记住，切换会立刻重译。面板底部「Aa 外观」可调译文正文大小（12–24px）和
+> 四种跟随主题的背景预设；移开鼠标或按 `Esc` 收起。
 
 ## Installation
 
@@ -68,8 +72,11 @@ Nothing else leaves the page:
 - no telemetry, no analytics, no third-party service;
 - the translation is kept in component memory only (not written to the Session
   log, not persisted);
-- the destination language is the single stored value, in
-  `localStorage['dsh.selectionTranslator.targetLanguage']`.
+- the only stored values are the destination language, the translation text
+  size and the background preset, in
+  `localStorage['dsh.selectionTranslator.targetLanguage']`,
+  `localStorage['dsh.selectionTranslator.fontSize']` and
+  `localStorage['dsh.selectionTranslator.background']`.
 
 ## How it is built
 

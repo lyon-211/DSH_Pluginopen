@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-26
+
+### Added
+
+- Panel appearance row, opened from the **Aa Appearance** button in the panel
+  footer: adjust the translation text size from 12 to 24 px in 1 px steps, and
+  choose one of four theme-token backgrounds for the panel. Both preferences are
+  remembered per browser and can be reset to defaults.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

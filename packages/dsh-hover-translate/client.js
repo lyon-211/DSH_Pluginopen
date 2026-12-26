@@ -23,8 +23,22 @@ window.__ModuleLoader__.load({
     const DESCRIPTOR_ID = PACKAGE_NAME + '#' + ENDPOINT;
     const NS = 'selectionTranslator';
     const STORAGE_KEY = 'dsh.selectionTranslator.targetLanguage';
+    const FONT_STORAGE_KEY = 'dsh.selectionTranslator.fontSize';
+    const BACKGROUND_STORAGE_KEY = 'dsh.selectionTranslator.background';
     const MAX_TEXT = 24000;
     const ICON_SIZE = 26;
+    const FONT_MIN = 12;
+    const FONT_MAX = 24;
+    const FONT_DEFAULT = 13;
+    const BACKGROUND_DEFAULT = 'overlay';
+
+    /** Background presets are theme tokens, so they follow light/dark on their own. */
+    const BACKGROUND_PRESETS = [
+      { id: 'overlay', labelKey: 'bgOverlay', token: 'var(--dsw-alias-bg-overlay)' },
+      { id: 'base', labelKey: 'bgBase', token: 'var(--dsw-alias-bg-base)' },
+      { id: 'layer1', labelKey: 'bgLayer1', token: 'var(--dsw-alias-bg-layer-1)' },
+      { id: 'layer2', labelKey: 'bgLayer2', token: 'var(--dsw-alias-bg-layer-2)' },
+    ];
 
     /** Destination languages offered by the badge panel. */
     const LANGUAGES = [
@@ -47,6 +61,16 @@ window.__ModuleLoader__.load({
         retry: 'Retry',
         failed: 'Translation failed',
         language: 'Target language',
+        appearance: 'Aa Appearance',
+        fontSize: 'Font size',
+        background: 'Background',
+        decreaseFont: 'Smaller text',
+        increaseFont: 'Larger text',
+        resetAppearance: 'Reset',
+        bgOverlay: 'Default (overlay)',
+        bgBase: 'Base',
+        bgLayer1: 'Raised surface',
+        bgLayer2: 'Nested surface',
       },
       zh: {
         title: '翻译',
@@ -59,6 +83,16 @@ window.__ModuleLoader__.load({
         retry: '重试',
         failed: '翻译失败',
         language: '目标语言',
+        appearance: 'Aa 外观',
+        fontSize: '字号',
+        background: '背景',
+        decreaseFont: '减小字号',
+        increaseFont: '增大字号',
+        resetAppearance: '重置',
+        bgOverlay: '默认（浮层）',
+        bgBase: '底色',
+        bgLayer1: '一级表面',
+        bgLayer2: '二级表面',
       },
     };
 
@@ -162,6 +196,49 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function readFontSize() {
+      try {
+        const raw = window.localStorage.getItem(FONT_STORAGE_KEY);
+        if (raw === null) return FONT_DEFAULT;
+        const value = Number(raw);
+        if (!Number.isFinite(value)) return FONT_DEFAULT;
+        return Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(value)));
+      } catch {
+        return FONT_DEFAULT;
+      }
+    }
+
+    function writeFontSize(value) {
+      try {
+        window.localStorage.setItem(FONT_STORAGE_KEY, String(value));
+      } catch {
+        /* a read-only browser keeps the in-memory choice */
+      }
+    }
+
+    function readBackground() {
+      try {
+        const stored = window.localStorage.getItem(BACKGROUND_STORAGE_KEY);
+        if (BACKGROUND_PRESETS.some((preset) => preset.id === stored)) return stored;
+      } catch {
+        /* fall back to the default overlay token */
+      }
+      return BACKGROUND_DEFAULT;
+    }
+
+    function writeBackground(value) {
+      try {
+        window.localStorage.setItem(BACKGROUND_STORAGE_KEY, value);
+      } catch {
+        /* a read-only browser keeps the in-memory choice */
+      }
+    }
+
+    function backgroundToken(id) {
+      const preset = BACKGROUND_PRESETS.find((entry) => entry.id === id) ?? BACKGROUND_PRESETS[0];
+      return preset.token;
+    }
+
     function elementOf(node) {
       if (node === null || node === undefined) return null;
       if (node.nodeType === 1) return node;
@@ -241,7 +318,9 @@ window.__ModuleLoader__.load({
       '.dsh-st-scroll{overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:42vh}',
       '.dsh-st-chip{border:1px solid transparent;background:transparent;cursor:pointer;border-radius:5px;',
       'font-size:11px;line-height:1.6;padding:1px 6px;color:var(--dsw-alias-label-secondary)}',
-      '.dsh-st-chip:hover{background:var(--dsw-alias-bg-layer-2)}',
+      '.dsh-st-chip:hover{border-color:var(--dsw-alias-border-l1);color:var(--dsw-alias-label-primary)}',
+      '.dsh-st-chip:disabled{opacity:.35;cursor:default}',
+      '.dsh-st-chip:disabled:hover{border-color:transparent;color:var(--dsw-alias-label-secondary)}',
     ].join('');
 
     function glyph() {
@@ -292,6 +371,9 @@ window.__ModuleLoader__.load({
       const [target, setTarget] = useState(null);
       const [panel, setPanel] = useState(null);
       const [language, setLanguage] = useState(readLanguage);
+      const [fontSize, setFontSize] = useState(readFontSize);
+      const [background, setBackground] = useState(readBackground);
+      const [appearanceOpen, setAppearanceOpen] = useState(false);
       const [size, setSize] = useState({ width: 0, height: 0 });
       const [viewport, setViewport] = useState(() => ({
         width: window.innerWidth,
@@ -372,7 +454,7 @@ window.__ModuleLoader__.load({
         if (Math.abs(rect.height - size.height) > 0.5 || Math.abs(rect.width - size.width) > 0.5) {
           setSize({ width: rect.width, height: rect.height });
         }
-      }, [panel, size]);
+      }, [panel, size, fontSize, background, appearanceOpen]);
 
       const cancelClose = useCallback(() => {
         if (timerRef.current !== 0) {
@@ -388,6 +470,25 @@ window.__ModuleLoader__.load({
           setPanel(null);
         }, 260);
       }, [cancelClose]);
+
+      const changeFontSize = useCallback((next) => {
+        const value = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(next)));
+        setFontSize(value);
+        writeFontSize(value);
+      }, []);
+
+      const chooseBackground = useCallback((next) => {
+        if (!BACKGROUND_PRESETS.some((preset) => preset.id === next)) return;
+        setBackground(next);
+        writeBackground(next);
+      }, []);
+
+      const resetAppearance = useCallback(() => {
+        setFontSize(FONT_DEFAULT);
+        writeFontSize(FONT_DEFAULT);
+        setBackground(BACKGROUND_DEFAULT);
+        writeBackground(BACKGROUND_DEFAULT);
+      }, []);
 
       const start = useCallback((text, lang, anchor) => {
         if (typeof translate !== 'function') return;
@@ -451,10 +552,16 @@ window.__ModuleLoader__.load({
           'aria-label': t('badge'),
           title: t('badge'),
           onMouseDown: (event) => event.preventDefault(),
-          onClick: () => start(target.text, language, box),
+          onClick: () => {
+            setAppearanceOpen(false);
+            start(target.text, language, box);
+          },
           onMouseEnter: () => {
             cancelClose();
-            if (panel === null) start(target.text, language, box);
+            if (panel === null) {
+              setAppearanceOpen(false);
+              start(target.text, language, box);
+            }
           },
           onMouseLeave: scheduleClose,
           style: {
@@ -519,8 +626,7 @@ window.__ModuleLoader__.load({
           style: id === language ? {
             fontWeight: 600,
             color: 'var(--dsw-alias-label-primary)',
-            background: 'var(--dsw-alias-bg-layer-2)',
-            borderColor: 'var(--dsw-alias-border-l1)',
+            borderColor: 'var(--dsw-alias-border-l2)',
           } : undefined,
         }, label))),
         panel.status === 'done' ? h('button', {
@@ -580,9 +686,128 @@ window.__ModuleLoader__.load({
           body = h('div', {
             key: 'body',
             className: 'dsh-st-scroll',
-            style: { fontSize: 13, lineHeight: 1.55, color: 'var(--dsw-alias-label-primary)' },
+            style: { fontSize, lineHeight: 1.55, color: 'var(--dsw-alias-label-primary)' },
           }, panel.result);
         }
+
+        const atDefaultAppearance = fontSize === FONT_DEFAULT && background === BACKGROUND_DEFAULT;
+        const appearance = appearanceOpen ? h('div', {
+          key: 'appearance',
+          role: 'group',
+          'aria-label': t('appearance'),
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 6,
+            paddingTop: 7,
+            borderTop: '1px solid var(--dsw-alias-border-l1)',
+          },
+        },
+        h('div', {
+          key: 'font-row',
+          style: { display: 'flex', alignItems: 'center', gap: 4 },
+        },
+        h('span', {
+          style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)', marginRight: 'auto' },
+        }, t('fontSize')),
+        h('button', {
+          type: 'button',
+          className: 'dsh-st-chip',
+          'aria-label': t('decreaseFont'),
+          title: t('decreaseFont'),
+          disabled: fontSize <= FONT_MIN,
+          onMouseDown: (event) => event.preventDefault(),
+          onClick: () => changeFontSize(fontSize - 1),
+          style: { fontSize: 12, padding: '0 7px' },
+        }, 'A−'),
+        h('span', {
+          'aria-live': 'polite',
+          style: {
+            minWidth: 36,
+            textAlign: 'center',
+            fontSize: 11,
+            fontVariantNumeric: 'tabular-nums',
+            color: 'var(--dsw-alias-label-primary)',
+          },
+        }, fontSize + 'px'),
+        h('button', {
+          type: 'button',
+          className: 'dsh-st-chip',
+          'aria-label': t('increaseFont'),
+          title: t('increaseFont'),
+          disabled: fontSize >= FONT_MAX,
+          onMouseDown: (event) => event.preventDefault(),
+          onClick: () => changeFontSize(fontSize + 1),
+          style: { fontSize: 12, padding: '0 7px' },
+        }, 'A+')),
+        h('div', {
+          key: 'background-row',
+          style: { display: 'flex', alignItems: 'center', gap: 4 },
+        },
+        h('span', {
+          style: { fontSize: 11, color: 'var(--dsw-alias-label-secondary)', marginRight: 'auto' },
+        }, t('background')),
+        BACKGROUND_PRESETS.map((preset) => h('button', {
+          key: preset.id,
+          type: 'button',
+          title: t(preset.labelKey),
+          'aria-label': t(preset.labelKey),
+          'aria-pressed': background === preset.id,
+          onMouseDown: (event) => event.preventDefault(),
+          onClick: () => chooseBackground(preset.id),
+          style: {
+            width: 18,
+            height: 18,
+            padding: 0,
+            borderRadius: 5,
+            cursor: 'pointer',
+            background: preset.token,
+            border: background === preset.id
+              ? '2px solid var(--dsw-alias-brand-primary)'
+              : '1px solid var(--dsw-alias-border-l2)',
+          },
+        })),
+        h('button', {
+          type: 'button',
+          className: 'dsh-st-chip',
+          disabled: atDefaultAppearance,
+          onMouseDown: (event) => event.preventDefault(),
+          onClick: resetAppearance,
+          style: { marginLeft: 4 },
+        }, t('resetAppearance')))) : null;
+
+        const footer = h('div', {
+          key: 'footer',
+          style: { display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' },
+        },
+        h('span', {
+          style: {
+            flex: '1 1 auto',
+            minWidth: 0,
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+            fontSize: 10.5,
+            color: 'var(--dsw-alias-label-secondary)',
+            opacity: .85,
+          },
+        }, t('engine')),
+        h('button', {
+          key: 'appearance-toggle',
+          type: 'button',
+          className: 'dsh-st-chip',
+          'aria-expanded': appearanceOpen,
+          'aria-label': t('appearance'),
+          onMouseDown: (event) => event.preventDefault(),
+          onClick: () => setAppearanceOpen((open) => !open),
+          style: appearanceOpen
+            ? {
+              borderColor: 'var(--dsw-alias-border-l2)',
+              color: 'var(--dsw-alias-label-primary)',
+              whiteSpace: 'nowrap',
+            }
+            : { whiteSpace: 'nowrap' },
+        }, t('appearance')));
 
         nodes.push(h('div', {
           key: 'panel',
@@ -606,17 +831,15 @@ window.__ModuleLoader__.load({
             padding: '9px 11px 10px',
             borderRadius: 10,
             border: '1px solid var(--dsw-alias-border-l1)',
-            background: 'var(--dsw-alias-bg-overlay)',
+            background: backgroundToken(background),
             color: 'var(--dsw-alias-label-primary)',
             boxShadow: '0 12px 32px rgba(0,0,0,.28)',
           },
         },
         header,
         body,
-        h('div', {
-          key: 'engine',
-          style: { fontSize: 10.5, color: 'var(--dsw-alias-label-secondary)', opacity: .85 },
-        }, t('engine'))));
+        appearance,
+        footer));
       }
 
       return h(Fragment, null, nodes);
