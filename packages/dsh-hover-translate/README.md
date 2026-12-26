@@ -37,16 +37,20 @@ considered — sidebar titles never grow a badge.
 
 ## Installation
 
-From the plugin market (Plugins → Discover) once the listing is live, or by
-package name:
+This plugin is distributed through **GitHub and npm only** — it is not listed in
+the plugin market.
 
-```
-dsh-hover-translate
-```
+- **npm**: install the package `dsh-hover-translate` by name in DSH, or from
+  [npmjs.com/package/dsh-hover-translate](https://www.npmjs.com/package/dsh-hover-translate).
+- **GitHub**: clone or download
+  [this repository](https://github.com/lyon-211/DSH_Pluginopen) and install
+  `packages/dsh-hover-translate` through the plugin manager's
+  install-from-directory action; the profile links the directory, so edits are
+  picked up on the next load.
 
-For local development, install a checkout through the plugin manager's
-install-from-directory action; the profile links the directory, so edits are
-picked up on the next load.
+> **中文**：本插件只通过 GitHub 和 npm 发布，**尚未在插件市场上架**。可以在 DSH
+> 中按包名 `dsh-hover-translate` 安装 npm 版本，或从 GitHub 仓库的
+> `packages/dsh-hover-translate` 目录以本地插件方式安装。
 
 ## Which model translates
 
